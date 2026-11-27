@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Coy design tokens from design_theme.md */
+@theme {
+  --color-ink: #17141f;
+  --color-pink: #ff3783;
+  --color-surface: #f5f2f8;
+  --color-lavender: #e7dfff;
+  --color-muted: #716d7d;
+  --color-pastel-pink: #ffe3ed;
+  --color-pastel-blue: #d8ecff;
+  --color-pastel-peach: #ffe2d1;
+  --color-divider: #eae6f0;
+  --color-danger: #e73545;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-hard: 5px 6px 0 #17141f;
+  --shadow-hard-sm: 3px 4px 0 #17141f;
+  --shadow-hard-pressed: 2px 2px 0 #17141f;
+  --shadow-soft: 0 3px 10px rgba(23, 20, 31, 0.12);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Native modal scroll containment per modern-web-guidance */
+dialog.match-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.match-dialog::backdrop {
+  background-color: rgba(23, 20, 31, 0.52);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

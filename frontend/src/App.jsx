@@ -53,7 +53,7 @@ export function App() {
 
   return (
     <>
-      <main className="app-shell">
+      <main className="min-h-dvh max-w-[540px] md:max-w-[880px] mx-auto px-6 pt-5 md:pt-7 pb-[calc(108px+env(safe-area-inset-bottom))] flex flex-col">
         {activeTab === 'home' && <HomeView />}
         {activeTab === 'discover' && (
           <DiscoverView

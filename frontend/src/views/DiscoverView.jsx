@@ -37,43 +37,54 @@ export function DiscoverView({ profiles, loading, error, onRetry, onSwipe, onOpe
 
   return (
     <section aria-label="Discover">
-      <header className="page-header">
+      <header className="flex items-center justify-between mb-5">
         <div>
           <BrandLogo />
-          <h1 className="page-title">Discover</h1>
+          <h1 className="mt-2 mb-1 text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.08]">
+            Discover
+          </h1>
         </div>
       </header>
 
       {loading ? (
-        <div className="card-standard">
-          <p className="page-subtitle">Finding people near you...</p>
+        <div className="bg-surface rounded-[30px] p-7">
+          <p className="m-0 text-base text-muted">Finding people near you...</p>
         </div>
       ) : error ? (
-        <div className="card-highlighted">
-          <h2 style={{ margin: '0 0 8px' }}>Couldn&apos;t load profiles</h2>
-          <p className="page-subtitle" style={{ marginBottom: 16 }}>
-            {error}
-          </p>
-          <button type="button" className="btn-primary" onClick={onRetry}>
+        <div className="bg-lavender border-[2.5px] border-ink rounded-[30px] shadow-hard p-7">
+          <h2 className="mt-0 mb-2 text-xl font-bold">Couldn&apos;t load profiles</h2>
+          <p className="mt-0 mb-4 text-base text-muted">{error}</p>
+          <button
+            type="button"
+            className="bg-pink text-ink border-[2.5px] border-ink rounded-full px-7 py-3.5 text-[17px] font-bold shadow-hard transition-all duration-150 hover:-translate-x-px hover:-translate-y-px active:translate-x-[3px] active:translate-y-[4px] active:shadow-hard-pressed"
+            onClick={onRetry}
+          >
             Try Again
           </button>
         </div>
       ) : !currentProfile ? (
-        <div className="card-highlighted" style={{ textAlign: 'center' }}>
-          <h2 style={{ margin: '0 0 8px', fontSize: 26 }}>You&apos;re all caught up</h2>
-          <p className="page-subtitle" style={{ marginBottom: 22 }}>
+        <div className="bg-lavender border-[2.5px] border-ink rounded-[30px] shadow-hard p-7 text-center">
+          <h2 className="mt-0 mb-2 text-[26px] font-bold">You&apos;re all caught up</h2>
+          <p className="mt-0 mb-[22px] text-base text-muted">
             No more profiles left in your feed right now. Check out your mutual matches!
           </p>
-          <button type="button" className="btn-primary" onClick={onOpenMatches}>
+          <button
+            type="button"
+            className="bg-pink text-ink border-[2.5px] border-ink rounded-full px-7 py-3.5 text-[17px] font-bold shadow-hard transition-all duration-150 hover:-translate-x-px hover:-translate-y-px active:translate-x-[3px] active:translate-y-[4px] active:shadow-hard-pressed"
+            onClick={onOpenMatches}
+          >
             View Matches
           </button>
         </div>
       ) : (
-        <div className="discover-stage">
-          <div className="card-stack">
+        <div className="flex-1 flex flex-col items-center justify-center gap-5">
+          <div className="relative w-full max-w-[400px] h-[500px]">
             {nextProfile && (
-              <div className="swipe-card swipe-card--behind" aria-hidden="true">
-                <div className="swipe-card__media" />
+              <div
+                className="absolute inset-0 z-[1] bg-lavender border-[2.5px] border-ink rounded-[30px] overflow-hidden flex flex-col scale-95 translate-y-3.5 pointer-events-none"
+                aria-hidden="true"
+              >
+                <div className="h-[56%] bg-pastel-pink border-b-[2.5px] border-ink" />
               </div>
             )}
             <SwipeCard
@@ -85,10 +96,10 @@ export function DiscoverView({ profiles, loading, error, onRetry, onSwipe, onOpe
             />
           </div>
 
-          <div className="swipe-actions">
+          <div className="flex items-center justify-center gap-7">
             <button
               type="button"
-              className="circle-action circle-action--pass"
+              className="w-16 h-16 rounded-full border-[2.5px] border-ink bg-white text-danger inline-flex items-center justify-center shadow-hard-sm transition-all duration-150 hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-pressed disabled:opacity-50 disabled:cursor-not-allowed"
               aria-label={`Pass on ${currentProfile.name}`}
               disabled={submitting}
               onClick={() => triggerSwipe('pass')}
@@ -97,7 +108,7 @@ export function DiscoverView({ profiles, loading, error, onRetry, onSwipe, onOpe
             </button>
             <button
               type="button"
-              className="circle-action circle-action--like"
+              className="w-16 h-16 rounded-full border-[2.5px] border-ink bg-pink text-ink inline-flex items-center justify-center shadow-hard-sm transition-all duration-150 hover:-translate-x-px hover:-translate-y-px active:translate-x-0.5 active:translate-y-0.5 active:shadow-hard-pressed disabled:opacity-50 disabled:cursor-not-allowed"
               aria-label={`Like ${currentProfile.name}`}
               disabled={submitting}
               onClick={() => triggerSwipe('like')}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapPin } from 'lucide-react';
 
-const INTEREST_PASTELS = ['var(--pastel-pink)', 'var(--pastel-blue)', 'var(--pastel-peach)', 'var(--surface-lavender)'];
+const INTEREST_PASTELS = ['bg-pastel-pink', 'bg-pastel-blue', 'bg-pastel-peach', 'bg-lavender'];
 const SWIPE_THRESHOLD = 90;
 
 // Draggable profile card supporting touch/mouse gestures and programmatic swipe animations
@@ -52,7 +52,7 @@ export function SwipeCard({ profile, exitDirection, onSwipe, disabled }) {
 
   return (
     <article
-      className="swipe-card swipe-card--front"
+      className="absolute inset-0 z-[2] bg-surface border-[2.5px] border-ink rounded-[30px] shadow-hard overflow-hidden flex flex-col select-none touch-none will-change-transform cursor-grab active:cursor-grabbing"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
@@ -62,45 +62,54 @@ export function SwipeCard({ profile, exitDirection, onSwipe, disabled }) {
         transition: isDragging ? 'none' : 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
-      <div className="swipe-card__media">
+      <div className="relative h-[56%] bg-pastel-pink overflow-hidden border-b-[2.5px] border-ink">
         {profile.photo && !imgFailed ? (
           <img
-            className="swipe-card__img"
+            className="w-full h-full object-cover block pointer-events-none"
             src={profile.photo}
             alt={`${profile.name}, ${profile.age}`}
             draggable={false}
             onError={() => setImgFailed(true)}
           />
         ) : (
-          <div className="swipe-card__fallback">{profile.name[0].toUpperCase()}</div>
+          <div className="w-full h-full flex items-center justify-center text-7xl font-extrabold">
+            {profile.name[0].toUpperCase()}
+          </div>
         )}
         {likeOpacity > 0.05 && (
-          <span className="swipe-stamp swipe-stamp--like" style={{ opacity: likeOpacity }}>
+          <span
+            className="absolute top-5 left-5 px-[18px] py-2 rounded-full border-[2.5px] border-ink bg-pink text-ink text-lg font-extrabold tracking-wider shadow-hard-sm -rotate-8 pointer-events-none"
+            style={{ opacity: likeOpacity }}
+          >
             LIKE
           </span>
         )}
         {passOpacity > 0.05 && (
-          <span className="swipe-stamp swipe-stamp--pass" style={{ opacity: passOpacity }}>
+          <span
+            className="absolute top-5 right-5 px-[18px] py-2 rounded-full border-[2.5px] border-ink bg-white text-danger text-lg font-extrabold tracking-wider shadow-hard-sm rotate-8 pointer-events-none"
+            style={{ opacity: passOpacity }}
+          >
             PASS
           </span>
         )}
       </div>
 
-      <div className="swipe-card__body">
-        <h2 className="swipe-card__title">
+      <div className="flex-1 px-[22px] py-5 flex flex-col gap-2 bg-white">
+        <h2 className="m-0 text-[26px] font-extrabold tracking-tight">
           {profile.name}, {profile.age}
         </h2>
-        <span className="swipe-card__location">
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted">
           <MapPin size={15} strokeWidth={2.25} aria-hidden="true" />
           {profile.location}
         </span>
-        <p className="swipe-card__bio">{profile.bio}</p>
-        <div className="interest-list">
+        <p className="mt-1 mb-0 text-[15px] leading-snug text-ink">{profile.bio}</p>
+        <div className="flex flex-wrap gap-2 mt-auto pt-1.5">
           {profile.interests.map((interest, idx) => (
             <span
               key={interest}
-              className="interest-pill"
-              style={{ backgroundColor: INTEREST_PASTELS[idx % INTEREST_PASTELS.length] }}
+              className={`px-3 py-1.5 rounded-full text-[13px] font-bold text-ink ${
+                INTEREST_PASTELS[idx % INTEREST_PASTELS.length]
+              }`}
             >
               {interest}
             </span>

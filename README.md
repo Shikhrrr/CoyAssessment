@@ -28,7 +28,7 @@ Standalone implementation of **Part B** from [assignment_coy.pdf](assignment_coy
 | Requirement | Implementation |
 | :--- | :--- |
 | **Tab bar with blank "Home" tab & "Discover" tab** | [BottomNav.jsx](frontend/src/components/BottomNav.jsx) renders three tabs (`Home`, `Discover`, `Matches`). [HomeView.jsx](frontend/src/views/HomeView.jsx) is intentionally kept blank (`return null`), while discovery functionality lives in [DiscoverView.jsx](frontend/src/views/DiscoverView.jsx). |
-| **Mobile-first React.js frontend** | Built with React 19 + Vite 6 using a mobile-first centered shell ([global.css](frontend/src/styles/global.css)) and [design_theme.md](design_theme.md) tokens ([tokens.css](frontend/src/styles/tokens.css)). |
+| **Mobile-first React.js frontend** | Built with React 19 + Vite 6 + Tailwind CSS v4 using [design_theme.md](design_theme.md) `@theme` tokens ([index.css](frontend/src/index.css)). |
 | **Node.js + Express backend** | Layered Express 5 server in [backend/src](backend/src) (`api/`, `services/`, `repositories/`, `core/`). |
 | **SQLite database, single logged-in user** | Uses `better-sqlite3` (`data/coy.db`) with a fixed `currentUserId: 'demo-user'` in [config.js](backend/src/core/config.js) (no external auth). |
 
@@ -153,10 +153,10 @@ CoyAssessment/
     ├── vite.config.js                  # Proxies /api -> http://localhost:4000
     └── src/
         ├── App.jsx
+        ├── index.css                   # Tailwind CSS v4 & Coy @theme tokens
         ├── main.jsx
         ├── api/discoveryApi.js
         ├── components/                 # Avatar, BottomNav, BrandLogo, MatchModal, SwipeCard
-        ├── styles/                     # tokens.css & global.css
         └── views/                      # HomeView, DiscoverView, MatchesView
 ```
 
