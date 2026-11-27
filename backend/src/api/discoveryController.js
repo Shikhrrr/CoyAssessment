@@ -1,4 +1,5 @@
 import { config } from '../core/config.js';
+import { validateSwipeRequest } from '../schemas/discoverySchema.js';
 
 export function createDiscoveryController(discoveryService) {
   return {
@@ -10,7 +11,7 @@ export function createDiscoveryController(discoveryService) {
 
     // Handle POST /swipe
     postSwipe(req, res) {
-      const { profileId, action } = req.body ?? {};
+      const { profileId, action } = validateSwipeRequest(req.body);
       const result = discoveryService.recordSwipe(config.currentUserId, profileId, action);
       res.status(201).json(result);
     },

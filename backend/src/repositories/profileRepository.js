@@ -1,16 +1,4 @@
-// Serialize DB profile row to public API shape without exposing liked_user
-function toPublicProfile(row) {
-  if (!row) return null;
-  return {
-    id: row.id,
-    name: row.name,
-    age: row.age,
-    photo: row.photo,
-    bio: row.bio,
-    location: row.location,
-    interests: JSON.parse(row.interests),
-  };
-}
+import { toPublicProfile } from '../schemas/discoverySchema.js';
 
 export class ProfileRepository {
   constructor(db) {

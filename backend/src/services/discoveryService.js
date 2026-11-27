@@ -1,6 +1,4 @@
-import { ConflictError, NotFoundError, ValidationError } from '../core/errors.js';
-
-const VALID_ACTIONS = new Set(['like', 'pass']);
+import { ConflictError, NotFoundError } from '../core/errors.js';
 
 export class DiscoveryService {
   constructor({ db, profileRepo, swipeRepo, matchRepo }) {
@@ -17,13 +15,6 @@ export class DiscoveryService {
 
   // Record a swipe and create a mutual match if both users liked each other
   recordSwipe(userId, profileId, action) {
-    if (!profileId || typeof profileId !== 'string') {
-      throw new ValidationError('profileId is required');
-    }
-    if (!VALID_ACTIONS.has(action)) {
-      throw new ValidationError("action must be 'like' or 'pass'");
-    }
-
     const profile = this.profileRepo.findById(profileId);
     if (!profile) {
       throw new NotFoundError('Profile not found');

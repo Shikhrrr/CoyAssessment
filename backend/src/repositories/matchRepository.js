@@ -1,3 +1,5 @@
+import { toMatchDto } from '../schemas/discoverySchema.js';
+
 export class MatchRepository {
   constructor(db) {
     this.db = db;
@@ -21,15 +23,6 @@ export class MatchRepository {
          ORDER BY m.matched_at DESC, m.id DESC`
       )
       .all(userId);
-    return rows.map((row) => ({
-      id: row.id,
-      name: row.name,
-      age: row.age,
-      photo: row.photo,
-      bio: row.bio,
-      location: row.location,
-      interests: JSON.parse(row.interests),
-      matchedAt: row.matched_at,
-    }));
+    return rows.map(toMatchDto);
   }
 }
