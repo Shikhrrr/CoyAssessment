@@ -144,6 +144,7 @@ CoyAssessment/
 │       ├── core/                       # Config, SQLite init, HTTP errors
 │       ├── db/                         # 32-profile seed script
 │       ├── repositories/               # SQLite queries
+│       ├── schemas/                    # Request validation & public DTOs
 │       └── services/                   # Swipe & mutual-match transactions
 └── frontend/
     ├── .env.example
